@@ -1,0 +1,291 @@
+
+{% extends 'base.html' %}
+
+{% block title %}ShopEase | Online Shopping{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-6 hero-content">
+                <span class="hero-badge">✨ Your everyday shopping destination</span>
+
+                <h1>
+                    Find your next
+                    <span>favorite thing.</span>
+                </h1>
+
+                <p>
+                    Explore amazing products, discover new styles,
+                    and enjoy shopping with ShopEase.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/shop/" class="btn btn-dark btn-lg rounded-pill px-4">
+                        Shop Now →
+                    </a>
+
+                    <a href="#categories" class="btn btn-outline-dark btn-lg rounded-pill px-4">
+                        Explore Categories
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h4>Quality</h4>
+                        <span>Products</span>
+                    </div>
+
+                    <div>
+                        <h4>Great</h4>
+                        <span>Prices</span>
+                    </div>
+
+                    <div>
+                        <h4>Easy</h4>
+                        <span>Shopping</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 hero-image-wrapper">
+                <div class="hero-image-background"></div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85"
+                    alt="Modern fashion and shopping store"
+                    class="hero-image"
+                >
+
+                <div class="hero-floating-card">
+                    <span class="floating-icon">🛍️</span>
+                    <div>
+                        <strong>Happy Shopping</strong>
+                        <p>Discover something new</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Benefits Section -->
+<section class="benefits-section">
+    <div class="container">
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <span>🚚</span>
+                    <div>
+                        <h6>Fast Delivery</h6>
+                        <p>Get your products delivered</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <span>🔒</span>
+                    <div>
+                        <h6>Secure Shopping</h6>
+                        <p>Shop with confidence</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="benefit-card">
+                    <span>💬</span>
+                    <div>
+                        <h6>Customer Support</h6>
+                        <p>We're here to help</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Categories Section -->
+<section class="categories-section py-5" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-subtitle">Explore our collection</span>
+                <h2>Shop by Category</h2>
+            </div>
+
+            <a href="/shop/" class="section-link">
+                View All Categories →
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-md-3">
+                <a href="/shop/?category=electronics" class="category-card">
+                    <div class="category-image electronics-bg">
+                        <span>🎧</span>
+                    </div>
+                    <h5>Electronics</h5>
+                    <p>Discover gadgets</p>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="/shop/?category=fashion" class="category-card">
+                    <div class="category-image fashion-bg">
+                        <span>👕</span>
+                    </div>
+                    <h5>Fashion</h5>
+                    <p>Find your style</p>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="/shop/?category=home" class="category-card">
+                    <div class="category-image home-bg">
+                        <span>🏠</span>
+                    </div>
+                    <h5>Home & Living</h5>
+                    <p>Make it comfortable</p>
+                </a>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <a href="/shop/?category=accessories" class="category-card">
+                    <div class="category-image accessories-bg">
+                        <span>⌚</span>
+                    </div>
+                    <h5>Accessories</h5>
+                    <p>Complete your look</p>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Featured Products Section -->
+<section class="products-section py-5">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-subtitle">Handpicked for you</span>
+                <h2>Featured Products</h2>
+            </div>
+
+            <a href="/shop/" class="section-link">
+                View All Products →
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            {% for product in products %}
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="product-card">
+
+                    <div class="product-image-wrapper">
+
+                        <img
+                            src="{{ product.image }}"
+                            alt="{{ product.name }}"
+                            class="product-image"
+                        >
+
+                        <span class="product-label">Featured</span>
+
+                        <button
+                            type="button"
+                            class="wishlist-btn"
+                            aria-label="Add to wishlist"
+                            onclick="toggleWishlist(this)">
+                            ♡
+                        </button>
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <p class="product-category">
+                            {{ product.category }}
+                        </p>
+
+                        <h5>{{ product.name }}</h5>
+
+                        <div class="product-bottom">
+                            <span class="product-price">
+                                ₹{{ product.price }}
+                            </span>
+
+                            <a href="/shop/" class="add-to-cart-btn">
+                                +
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+            {% empty %}
+
+            <div class="col-12">
+                <div class="empty-products">
+                    <span>🛍️</span>
+                    <h4>Products coming soon</h4>
+                    <p>We're preparing some amazing products for you.</p>
+                </div>
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Promotional Banner -->
+<section class="promo-section py-5">
+    <div class="container">
+
+        <div class="promo-banner">
+            <div class="promo-content">
+                <span>MAKE EVERY DAY BETTER</span>
+
+                <h2>
+                    Good products.
+                    <br>
+                    Great everyday prices.
+                </h2>
+
+                <p>
+                    Find something you'll love at ShopEase.
+                </p>
+
+                <a href="/shop/" class="btn btn-light rounded-pill px-4">
+                    Start Shopping →
+                </a>
+            </div>
+
+            <div class="promo-emoji">
+                🛒
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

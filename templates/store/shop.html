@@ -1,0 +1,159 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="shop-page">
+    <div class="container">
+
+        <!-- Shop Heading -->
+        <div class="shop-header">
+            <div>
+                <p class="shop-subtitle">OUR COLLECTION</p>
+                <h1>Shop All Products</h1>
+                <p>Find your favorite products at ShopEase.</p>
+            </div>
+        </div>
+
+        <!-- Search and Category Filter -->
+        <form method="GET" action="{% url 'shop' %}" class="shop-filter-form">
+
+            <div class="shop-search">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search products..."
+                    value="{{ search_query }}">
+
+                <button type="submit">Search</button>
+            </div>
+
+            <div class="shop-category-filter">
+                <select
+                    name="category"
+                    onchange="this.form.submit()">
+                    <option value>All Categories</option>
+
+                    {% for product in products %}
+                    {% if product.stock > 0 %}
+                    <div class="product-card">
+                        {{ product.name }}
+                    </div>
+                    {% endif %}
+                    {% empty %}
+                    <p>No products found.</p>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Filter</button>
+            </div>
+
+        </form>
+
+        <!-- Product Cards -->
+        <div class="shop-products">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <!-- Product Image -->
+                <div class="product-image">
+
+                    <a
+                        href="{% url 'product_detail' product.slug %}"
+                        class="product-image-link">
+                        {% if product.image %}
+                        <img
+                            src="{{ product.image }}"
+                            alt="{{ product.name }}">
+                        {% else %}
+                        <div class="no-product-image">
+                            No Image Available
+                        </div>
+                        {% endif %}
+                    </a>
+
+                    <!-- Wishlist Button -->
+                    <button
+                        class="wishlist-btn"
+                        type="button"
+                        onclick="toggleWishlist(this)"
+                        aria-label="Add to wishlist">
+                        ♡
+                    </button>
+
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-info">
+
+                    <p class="product-category">
+                        {{ product.category.name }}
+                    </p>
+
+                    <h3>
+                        <a href="{% url 'product_detail' product.slug %}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    <p class="product-description">
+                        {{ product.description|truncatewords:12 }}
+                    </p>
+
+                    <!-- Price and Add to Cart -->
+                    <div class="product-bottom">
+
+                        <span class="product-price">
+                            ₹{{ product.price }}
+                        </span>
+
+                        <form
+                            method="POST"
+                            action="{% url 'add_to_cart' product.id %}"
+                            class="shop-cart-form">
+                            {% csrf_token %}
+
+                            <button
+                                class="add-to-cart-btn"
+                                type="submit"
+                                {% if product.stock == 0 %}disabled{% endif %}>
+                                {% if product.stock > 0 %}
+                                Add to Cart
+                                {% else %}
+                                Out of Stock
+                                {% endif %}
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <!-- No Products Found -->
+            <div class="empty-products">
+                <h3>No products found</h3>
+
+                <p>
+                    Try searching with a different product name or category.
+                </p>
+
+                <a href="{% url 'shop' %}">
+                    View all products
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

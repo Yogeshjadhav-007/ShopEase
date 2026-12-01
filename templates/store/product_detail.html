@@ -1,0 +1,92 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="product-detail-page">
+    <div class="container">
+
+        <!-- Breadcrumb -->
+        <div class="product-breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <a href="{% url 'shop' %}">Shop</a>
+            <span>/</span>
+            <span>{{ product.name }}</span>
+        </div>
+
+        <!-- Product Details -->
+        <div class="product-detail-layout">
+
+            <!-- Product Image -->
+            <div class="product-detail-image">
+                {% if product.image %}
+                    <img
+                        src="{{ product.image }}"
+                        alt="{{ product.name }}"
+                    >
+                {% else %}
+                    <div class="no-product-image">
+                        No Image Available
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-detail-info">
+
+                <p class="detail-category">
+                    {{ product.category.name }}
+                </p>
+
+                <h1>{{ product.name }}</h1>
+
+                <div class="detail-price">
+                    ₹{{ product.price }}
+                </div>
+
+                <p class="detail-description">
+                    {{ product.description }}
+                </p>
+
+                <div class="detail-stock">
+                    {% if product.stock > 0 %}
+                        <span class="stock-available">
+                            In Stock
+                        </span>
+                        <span>
+                            {{ product.stock }} items available
+                        </span>
+                    {% else %}
+                        <span class="stock-unavailable">
+                            Out of Stock
+                        </span>
+                    {% endif %}
+                </div>
+
+                {% if product.stock > 0 %}
+                    <button
+                        type="button"
+                        class="detail-add-cart"
+                        onclick="showMessage('Cart feature coming soon!')"
+                    >
+                        Add to Cart
+                    </button>
+                {% endif %}
+
+                <a
+                    href="{% url 'shop' %}"
+                    class="continue-shopping"
+                >
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

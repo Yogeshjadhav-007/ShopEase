@@ -1,0 +1,135 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="cart-page">
+    <div class="container">
+
+        <!-- Cart Heading -->
+        <div class="cart-header">
+            <p class="shop-subtitle">YOUR SHOPPING BAG</p>
+            <h1>Shopping Cart</h1>
+            <p>Review your products before checkout.</p>
+        </div>
+
+        {% if cart_items %}
+
+        <div class="cart-layout">
+
+            <!-- Cart Products -->
+            <div class="cart-products">
+
+                {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    <!-- Product Image -->
+                    <div class="cart-item-image">
+                        {% if item.product.image %}
+                            <img
+                                src="{{ item.product.image }}"
+                                alt="{{ item.product.name }}"
+                            >
+                        {% else %}
+                            <div class="no-product-image">
+                                No Image
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="cart-item-info">
+
+                        <h3>
+                            <a href="{% url 'product_detail' item.product.slug %}">
+                                {{ item.product.name }}
+                            </a>
+                        </h3>
+
+                        <p class="cart-item-category">
+                            {{ item.product.category.name }}
+                        </p>
+
+                        <p class="cart-item-price">
+                            ₹{{ item.product.price }}
+                        </p>
+
+                        <p class="cart-item-quantity">
+                            Quantity: {{ item.quantity }}
+                        </p>
+
+                        <p class="cart-item-subtotal">
+                            Subtotal: ₹{{ item.subtotal }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <span>₹{{ total }}</span>
+                </div>
+
+                <div class="cart-summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+
+                <div class="cart-summary-total">
+                    <span>Total</span>
+                    <span>₹{{ total }}</span>
+                </div>
+
+                <button
+                    type="button"
+                    class="checkout-btn"
+                    onclick="showMessage('Checkout feature coming soon!')"
+                >
+                    Proceed to Checkout
+                </button>
+
+                <a href="{% url 'shop' %}" class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty Cart -->
+        <div class="empty-cart">
+
+            <div class="empty-cart-icon">🛒</div>
+
+            <h2>Your cart is empty</h2>
+
+            <p>
+                Looks like you haven't added any products to your cart yet.
+            </p>
+
+            <a href="{% url 'shop' %}" class="empty-cart-button">
+                Start Shopping
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
