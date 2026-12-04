@@ -1,0 +1,300 @@
+
+{% extends "base.html" %}
+
+{% block title %}Checkout | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="checkout-page">
+    <div class="container">
+
+        <!-- Checkout Header -->
+        <div class="checkout-header">
+            <div>
+                <span class="checkout-eyebrow">ALMOST THERE</span>
+                <h1>Complete Your <span>Order</span></h1>
+                <p>Fill in your details to get your products delivered.</p>
+            </div>
+
+            <div class="checkout-step">
+                <span class="checkout-step-number">02</span>
+                <div>
+                    <strong>Checkout</strong>
+                    <small>Delivery information</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Customer Information -->
+            <div class="col-lg-7">
+
+                <div class="checkout-form-card">
+
+                    <div class="checkout-card-heading">
+                        <div class="checkout-heading-icon">
+                            <i class="bi bi-person-lines-fill"></i>
+                        </div>
+
+                        <div>
+                            <h2>Customer Information</h2>
+                            <p>Where should we deliver your order?</p>
+                        </div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Full Name -->
+                        <div class="checkout-form-group">
+                            <label for="customer_name">
+                                Full Name <span>*</span>
+                            </label>
+
+                            <div class="checkout-input-wrapper">
+                                <i class="bi bi-person"></i>
+
+                                <input
+                                    type="text"
+                                    id="customer_name"
+                                    name="customer_name"
+                                    placeholder="Enter your full name"
+                                    autocomplete="name"
+                                    required>
+                            </div>
+                        </div>
+
+                        <!-- Email and Phone -->
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="checkout-form-group">
+                                    <label for="email">
+                                        Email Address <span>*</span>
+                                    </label>
+
+                                    <div class="checkout-input-wrapper">
+                                        <i class="bi bi-envelope"></i>
+
+                                        <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            placeholder="you@example.com"
+                                            autocomplete="email"
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="checkout-form-group">
+                                    <label for="phone">
+                                        Phone Number <span>*</span>
+                                    </label>
+
+                                    <div class="checkout-input-wrapper">
+                                        <i class="bi bi-telephone"></i>
+
+                                        <input
+                                            type="tel"
+                                            id="phone"
+                                            name="phone"
+                                            placeholder="Enter phone number"
+                                            autocomplete="tel"
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Address -->
+                        <div class="checkout-form-group">
+                            <label for="address">
+                                Full Address <span>*</span>
+                            </label>
+
+                            <div class="checkout-input-wrapper checkout-textarea-wrapper">
+                                <i class="bi bi-geo-alt"></i>
+
+                                <textarea
+                                    id="address"
+                                    name="address"
+                                    rows="3"
+                                    placeholder="House number, street, area"
+                                    autocomplete="street-address"
+                                    required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- City and Postal Code -->
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="checkout-form-group">
+                                    <label for="city">
+                                        City <span>*</span>
+                                    </label>
+
+                                    <div class="checkout-input-wrapper">
+                                        <i class="bi bi-buildings"></i>
+
+                                        <input
+                                            type="text"
+                                            id="city"
+                                            name="city"
+                                            placeholder="Enter your city"
+                                            autocomplete="address-level2"
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="checkout-form-group">
+                                    <label for="postal_code">
+                                        Postal Code <span>*</span>
+                                    </label>
+
+                                    <div class="checkout-input-wrapper">
+                                        <i class="bi bi-mailbox"></i>
+
+                                        <input
+                                            type="text"
+                                            id="postal_code"
+                                            name="postal_code"
+                                            placeholder="PIN code"
+                                            inputmode="numeric"
+                                            autocomplete="postal-code"
+                                            required>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Place Order -->
+                        <button type="submit" class="checkout-place-order-btn">
+                            Place Order
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <div class="checkout-form-security">
+                            <i class="bi bi-shield-check"></i>
+                            Your information is used for order delivery.
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5">
+
+                <div class="checkout-summary-card">
+
+                    <div class="checkout-summary-heading">
+                        <div>
+                            <span class="checkout-summary-label">YOUR PURCHASE</span>
+                            <h2>Order Summary</h2>
+                        </div>
+
+                        <div class="checkout-summary-icon">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <div class="checkout-products-list">
+
+                        {% for item in cart_items %}
+
+                        <div class="checkout-product-item">
+
+                            <div class="checkout-product-image">
+                                {% if item.product.image %}
+                                    <img
+                                        src="{{ item.product.image }}"
+                                        alt="{{ item.product.name }}">
+                                {% else %}
+                                    <i class="bi bi-image"></i>
+                                {% endif %}
+
+                                <span class="checkout-product-quantity">
+                                    {{ item.quantity }}
+                                </span>
+                            </div>
+
+                            <div class="checkout-product-info">
+                                <h3>{{ item.product.name }}</h3>
+                                <p>
+                                    ₹{{ item.product.price|floatformat:2 }}
+                                    each
+                                </p>
+                            </div>
+
+                            <div class="checkout-product-subtotal">
+                                ₹{{ item.subtotal|floatformat:2 }}
+                            </div>
+
+                        </div>
+
+                        {% empty %}
+
+                        <div class="checkout-empty-summary">
+                            <i class="bi bi-bag"></i>
+                            <p>Your cart is empty.</p>
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Price Details -->
+                    <div class="checkout-price-details">
+
+                        <div class="checkout-price-row">
+                            <span>Subtotal</span>
+                            <strong>₹{{ total|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="checkout-price-row">
+                            <span>Shipping</span>
+                            <strong class="checkout-free">FREE</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- Total -->
+                    <div class="checkout-total-row">
+                        <span>Total Amount</span>
+                        <strong>₹{{ total|floatformat:2 }}</strong>
+                    </div>
+
+                    <div class="checkout-delivery-note">
+                        <i class="bi bi-truck"></i>
+                        <div>
+                            <strong>Ready for delivery</strong>
+                            <p>Your order will be processed after placing it.</p>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'cart' %}" class="checkout-edit-cart">
+                        <i class="bi bi-arrow-left"></i>
+                        Return to Cart
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

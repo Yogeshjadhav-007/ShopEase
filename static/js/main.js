@@ -38,16 +38,43 @@ function showMessage(message) {
 
 
 // Update wishlist behavior
-document.addEventListener("DOMContentLoaded", function () {
-    const wishlistButtons = document.querySelectorAll(".wishlist-btn");
 
-    wishlistButtons.forEach(function (button) {
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".toggle-password").forEach(function (button) {
         button.addEventListener("click", function () {
-            if (button.classList.contains("active")) {
-                showMessage("Added to your wishlist ❤️");
-            } else {
-                showMessage("Removed from your wishlist");
+            const inputId = button.getAttribute("data-target");
+            const passwordInput = document.getElementById(inputId);
+            const icon = button.querySelector("i");
+
+            if (!passwordInput || !icon) {
+                return;
             }
+
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            icon.classList.toggle("bi-eye", !isPassword);
+            icon.classList.toggle("bi-eye-slash", isPassword);
+
+            button.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
         });
     });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    const messageInput = document.getElementById("contactMessage");
+    const messageCount = document.getElementById("messageCount");
+
+    if (messageInput && messageCount) {
+        function updateMessageCount() {
+            messageCount.textContent = messageInput.value.length;
+        }
+
+        messageInput.addEventListener("input", updateMessageCount);
+        updateMessageCount();
+    }
 });

@@ -1,0 +1,562 @@
+
+{% extends "base.html" %}
+
+{% block title %}Track Order | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="track-page">
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+        <div class="track-heading">
+            <span class="track-eyebrow">
+                <i class="bi bi-box-seam"></i>
+                ORDER TRACKING
+            </span>
+
+            <h1>
+                Track your <span>order.</span>
+            </h1>
+
+            <p>
+                Keep an eye on your purchase from checkout
+                to your doorstep.
+            </p>
+        </div>
+
+        <!-- TRACKING FORM -->
+        <div class="track-search-card">
+
+            <div class="track-search-icon">
+                <i class="bi bi-search"></i>
+            </div>
+
+            <div class="track-search-content">
+
+                <h3>Find your order</h3>
+
+                <p>
+                    Enter your order ID and email address
+                    used during checkout.
+                </p>
+
+                {% if error %}
+                <div class="track-error">
+                    <i class="bi bi-exclamation-circle"></i>
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="track-form">
+                    {% csrf_token %}
+
+                    <div class="track-form-grid">
+
+                        <div class="track-form-field">
+                            <label for="order_id">Order ID</label>
+
+                            <div class="track-input-wrap">
+                                <i class="bi bi-receipt"></i>
+
+                                <input
+                                    type="number"
+                                    id="order_id"
+                                    name="order_id"
+                                    min="1"
+                                    placeholder="e.g. 1024"
+                                    value="{{ request.POST.order_id }}"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="track-form-field">
+                            <label for="email">Email Address</label>
+
+                            <div class="track-input-wrap">
+                                <i class="bi bi-envelope"></i>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    value="{{ request.POST.email }}"
+                                    required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="track-submit-btn">
+                            Track Order
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </div>
+                </form>
+
+                <div class="track-form-note">
+                    <i class="bi bi-shield-lock"></i>
+                    Your order details are only shown after verification.
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TRACKED ORDER RESULT -->
+        {% if order %}
+
+        <div class="track-result">
+
+            <div class="track-result-header">
+
+                <div>
+                    <span class="track-result-label">
+                        ORDER DETAILS
+                    </span>
+
+                    <h2>Order #{{ order.id }}</h2>
+
+                    <p>
+                        Placed on
+                        {{ order.created_at|date:"d M Y, h:i A" }}
+                    </p>
+                </div>
+
+                <div class="track-status-badge
+                    {% if order.status == 'delivered' %}
+                        status-delivered
+                    {% elif order.status == 'cancelled' %}
+                        status-cancelled
+                    {% elif order.status == 'shipped' %}
+                        status-shipped
+                    {% elif order.status == 'confirmed' %}
+                        status-confirmed
+                    {% else %}
+                        status-pending
+                    {% endif %}">
+
+                    <span class="status-dot"></span>
+                    {{ order.get_status_display }}
+
+                </div>
+
+            </div>
+
+            {% if order.status == "cancelled" %}
+
+            <div class="track-cancelled-message">
+                <i class="bi bi-x-circle"></i>
+
+                <div>
+                    <strong>Order cancelled</strong>
+
+                    <p>
+                        This order has been cancelled.
+                        Please contact us if you need assistance.
+                    </p>
+                </div>
+            </div>
+
+            {% else %}
+
+            <!-- PROGRESS TIMELINE -->
+            <div class="track-progress">
+
+                <div class="track-progress-step
+                    {% if order.status == 'pending' or order.status == 'confirmed' or order.status == 'shipped' or order.status == 'delivered' %}
+                        step-complete
+                    {% endif %}">
+
+                    <div class="track-step-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <div class="track-step-text">
+                        <strong>Order Placed</strong>
+                        <span>We received your order</span>
+                    </div>
+
+                </div>
+
+                <div class="track-progress-line
+                    {% if order.status == 'confirmed' or order.status == 'shipped' or order.status == 'delivered' %}
+                        line-complete
+                    {% endif %}">
+                </div>
+
+                <div class="track-progress-step
+                    {% if order.status == 'confirmed' or order.status == 'shipped' or order.status == 'delivered' %}
+                        step-complete
+                    {% endif %}">
+
+                    <div class="track-step-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <div class="track-step-text">
+                        <strong>Confirmed</strong>
+                        <span>Order is confirmed</span>
+                    </div>
+
+                </div>
+
+                <div class="track-progress-line
+                    {% if order.status == 'shipped' or order.status == 'delivered' %}
+                        line-complete
+                    {% endif %}">
+                </div>
+
+                <div class="track-progress-step
+                    {% if order.status == 'shipped' or order.status == 'delivered' %}
+                        step-complete
+                    {% endif %}">
+
+                    <div class="track-step-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <div class="track-step-text">
+                        <strong>Shipped</strong>
+                        <span>On its way to you</span>
+                    </div>
+
+                </div>
+
+                <div class="track-progress-line
+                    {% if order.status == 'delivered' %}
+                        line-complete
+                    {% endif %}">
+                </div>
+
+                <div class="track-progress-step
+                    {% if order.status == 'delivered' %}
+                        step-complete
+                    {% endif %}">
+
+                    <div class="track-step-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <div class="track-step-text">
+                        <strong>Delivered</strong>
+                        <span>Enjoy your purchase</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+            <!-- ORDER ITEMS -->
+            <div class="track-section-title">
+                <h3>Items in your order</h3>
+                <span>{{ order.items.count }} item(s)</span>
+            </div>
+
+            <div class="track-items">
+
+                {% for item in order.items.all %}
+
+                <div class="track-item">
+
+                    <div class="track-item-icon">
+                        <i class="bi bi-box"></i>
+                    </div>
+
+                    <div class="track-item-info">
+                        <h4>{{ item.product_name }}</h4>
+                        <p>Quantity: {{ item.quantity }}</p>
+                    </div>
+
+                    <div class="track-item-price">
+                        ₹{{ item.subtotal }}
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <div class="track-summary">
+                <div class="track-summary-total">
+                    <span>Total Amount</span>
+                    <strong>₹{{ order.total_amount }}</strong>
+                </div>
+            </div>
+
+            <!-- DELIVERY ADDRESS -->
+            <div class="track-address-card">
+
+                <div class="track-address-icon">
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+
+                <div>
+                    <h3>Delivery Address</h3>
+
+                    <p>
+                        {{ order.address }}<br>
+                        {{ order.city }} - {{ order.postal_code }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             COMPLETE ORDER HISTORY
+        ========================== -->
+
+        {% if user.is_authenticated %}
+
+        <div class="my-orders-section mt-5">
+
+            <div class="my-orders-heading">
+
+                <div>
+                    <span class="track-eyebrow">
+                        YOUR PURCHASES
+                    </span>
+
+                    <h2 class="fw-bold mt-2">
+                        My Order History
+                    </h2>
+
+                    <p class="text-muted">
+                        All your previous purchases in one place.
+                    </p>
+                </div>
+
+                <span class="my-orders-count">
+                    {{ orders|length }} Order(s)
+                </span>
+
+            </div>
+
+            {% if orders %}
+
+            <div class="my-orders-list">
+
+                {% for history_order in orders %}
+
+                <div class="my-order-card">
+
+                    <!-- ORDER HEADER -->
+                    <div class="my-order-header">
+
+                        <div>
+                            <span class="my-order-label">
+                                ORDER ID
+                            </span>
+
+                            <h4 class="fw-bold mb-0">
+                                #{{ history_order.id }}
+                            </h4>
+                        </div>
+
+                        <span class="my-order-status
+                            {% if history_order.status == 'delivered' %}
+                                status-delivered
+                            {% elif history_order.status == 'cancelled' %}
+                                status-cancelled
+                            {% elif history_order.status == 'shipped' %}
+                                status-shipped
+                            {% elif history_order.status == 'confirmed' %}
+                                status-confirmed
+                            {% else %}
+                                status-pending
+                            {% endif %}">
+
+                            {{ history_order.get_status_display }}
+
+                        </span>
+
+                    </div>
+
+                    <!-- ORDER INFORMATION -->
+                    <div class="my-order-info">
+
+                        <div>
+                            <span class="my-order-label">
+                                ORDER DATE
+                            </span>
+
+                            <strong>
+                                {{ history_order.created_at|date:"d M Y, h:i A" }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="my-order-label">
+                                ITEMS
+                            </span>
+
+                            <strong>
+                                {{ history_order.items.count }}
+                            </strong>
+                        </div>
+
+                        <div>
+                            <span class="my-order-label">
+                                TOTAL
+                            </span>
+
+                            <strong class="my-order-total">
+                                ₹{{ history_order.total_amount }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <!-- EXPANDABLE ORDER DETAILS -->
+                    <details class="my-order-details">
+
+                        <summary>
+                            View Order Details
+                            <i class="bi bi-chevron-down"></i>
+                        </summary>
+
+                        <div class="my-order-details-content">
+
+                            <h5 class="fw-bold mb-3">
+                                Items Ordered
+                            </h5>
+
+                            {% for item in history_order.items.all %}
+
+                            <div class="my-order-product">
+
+                                <div>
+                                    <strong>
+                                        {{ item.product_name }}
+                                    </strong>
+
+                                    <p class="text-muted mb-0">
+                                        Quantity: {{ item.quantity }}
+                                    </p>
+                                </div>
+
+                                <strong>
+                                    ₹{{ item.subtotal }}
+                                </strong>
+
+                            </div>
+
+                            {% endfor %}
+
+                            <!-- DELIVERY ADDRESS -->
+                            <div class="my-order-delivery">
+
+                                <h5 class="fw-bold">
+                                    <i class="bi bi-geo-alt me-2"></i>
+                                    Delivery Address
+                                </h5>
+
+                                <p class="mb-0">
+                                    {{ history_order.customer_name }}<br>
+                                    {{ history_order.address }}<br>
+                                    {{ history_order.city }} -
+                                    {{ history_order.postal_code }}
+                                </p>
+
+                            </div>
+
+                            <!-- ORDER TOTAL AND STATUS -->
+                            <div class="my-order-bottom">
+
+                                <div>
+                                    <span class="my-order-label">
+                                        ORDER STATUS
+                                    </span>
+
+                                    <strong>
+                                        {{ history_order.get_status_display }}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span class="my-order-label">
+                                        TOTAL AMOUNT
+                                    </span>
+
+                                    <strong class="my-order-total">
+                                        ₹{{ history_order.total_amount }}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="my-orders-empty">
+
+                <i class="bi bi-bag"></i>
+
+                <h4 class="fw-bold mt-3">
+                    No orders yet
+                </h4>
+
+                <p class="text-muted">
+                    Your orders will appear here after
+                    you complete your first purchase.
+                </p>
+
+                <a href="{% url 'shop' %}" class="track-shop-btn">
+                    Start Shopping
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <!-- GUEST CUSTOMER MESSAGE -->
+        <div class="track-empty-state">
+
+            <div class="track-empty-icon">
+                <i class="bi bi-person-circle"></i>
+            </div>
+
+            <h3>Login to view your order history</h3>
+
+            <p>
+                Sign in to your ShopEase account to see
+                all purchases linked to your account.
+                You can still track guest orders using
+                your Order ID and email above.
+            </p>
+
+            <a href="{% url 'login' %}" class="track-shop-btn">
+                Login to ShopEase
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

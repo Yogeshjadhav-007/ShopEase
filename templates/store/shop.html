@@ -2,92 +2,184 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block title %}Shop All Products | ShopEase{% endblock %}
+
 {% block content %}
 
 <section class="shop-page">
     <div class="container">
 
-        <!-- Shop Heading -->
-        <div class="shop-header">
-            <div>
-                <p class="shop-subtitle">OUR COLLECTION</p>
-                <h1>Shop All Products</h1>
-                <p>Find your favorite products at ShopEase.</p>
+        <!-- Shop Hero -->
+        <div class="shop-hero">
+
+            <div class="shop-hero-content">
+
+                <span class="shop-hero-label">
+                    <i class="bi bi-stars"></i>
+                    OUR COLLECTION
+                </span>
+
+                <h1>
+                    Find your<br>
+                    <span>next favourite.</span>
+                </h1>
+
+                <p>
+                    Explore our collection of products and discover
+                    something special for your everyday life.
+                </p>
+
+                <div class="shop-hero-note">
+                    <i class="bi bi-bag-check"></i>
+                    Discover. Choose. Shop.
+                </div>
+
             </div>
+
+            <div class="shop-hero-visual">
+                <div class="shop-hero-circle">
+                    <i class="bi bi-bag-heart-fill"></i>
+                </div>
+
+                <div class="shop-hero-floating shop-floating-one">
+                    <i class="bi bi-heart-fill"></i>
+                    Your favourites
+                </div>
+
+                <div class="shop-hero-floating shop-floating-two">
+                    <i class="bi bi-stars"></i>
+                    Great finds
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Shop Header -->
+        <div class="shop-header shop-header-new">
+
+            <div>
+                <span class="shop-section-label">EXPLORE SHOP</span>
+                <h2>Shop All Products</h2>
+                <p>
+                    Browse our collection and find what you love.
+                </p>
+            </div>
+
+            <div class="shop-product-count">
+                <i class="bi bi-grid"></i>
+                <span>{{ products|length }} products</span>
+            </div>
+
         </div>
 
         <!-- Search and Category Filter -->
-        <form method="GET" action="{% url 'shop' %}" class="shop-filter-form">
+        <form method="GET" action="{% url 'shop' %}"
+              class="shop-filter-form shop-filter-form-new">
 
-            <div class="shop-search">
+            <div class="shop-search-new">
+
+                <i class="bi bi-search"></i>
+
                 <input
                     type="text"
                     name="q"
-                    placeholder="Search products..."
+                    placeholder="Search products by name..."
                     value="{{ search_query }}">
 
-                <button type="submit">Search</button>
+                {% if search_query %}
+                <a href="{% url 'shop' %}" class="shop-clear-search"
+                   aria-label="Clear search">
+                    <i class="bi bi-x-circle"></i>
+                </a>
+                {% endif %}
+
             </div>
 
-            <div class="shop-category-filter">
-                <select
-                    name="category"
-                    onchange="this.form.submit()">
-                    <option value>All Categories</option>
+            <div class="shop-category-filter-new">
 
-                    {% for product in products %}
-                    {% if product.stock > 0 %}
-                    <div class="product-card">
-                        {{ product.name }}
-                    </div>
-                    {% endif %}
-                    {% empty %}
-                    <p>No products found.</p>
+                <i class="bi bi-filter"></i>
+
+                <select name="category"
+                        aria-label="Filter by category"
+                        onchange="this.form.submit()">
+
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+                    <option
+                        value="{{ category.id }}"
+                        {% if request.GET.category == category.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+                        {{ category.name }}
+                    </option>
                     {% endfor %}
+
                 </select>
 
-                <button type="submit">Filter</button>
             </div>
+
+            <button type="submit" class="shop-search-submit">
+                Search
+            </button>
 
         </form>
 
-        <!-- Product Cards -->
-        <div class="shop-products">
+        <!-- Product Grid -->
+        <div class="shop-products shop-products-new">
 
             {% for product in products %}
 
-            <div class="product-card">
+            <div class="product-card product-card-new">
 
                 <!-- Product Image -->
-                <div class="product-image">
+                <div class="product-image product-image-new">
 
-                    <a
-                        href="{% url 'product_detail' product.slug %}"
-                        class="product-image-link">
+                    <a href="{% url 'product_detail' product.slug %}"
+                       class="product-image-link">
+
                         {% if product.image %}
+
                         <img
                             src="{{ product.image }}"
-                            alt="{{ product.name }}">
+                            alt="{{ product.name }}"
+                            loading="lazy">
+
                         {% else %}
+
                         <div class="no-product-image">
-                            No Image Available
+                            <i class="bi bi-image"></i>
+                            <span>Image unavailable</span>
                         </div>
+
                         {% endif %}
+
                     </a>
 
-                    <!-- Wishlist Button -->
+                    {% if product.stock > 0 %}
+                    <span class="product-stock-badge">
+                        <i class="bi bi-check-circle"></i>
+                        In Stock
+                    </span>
+                    {% else %}
+                    <span class="product-stock-badge product-out-stock">
+                        Out of Stock
+                    </span>
+                    {% endif %}
+
+                    <!-- Wishlist -->
                     <button
-                        class="wishlist-btn"
+                        class="wishlist-btn wishlist-btn-new"
                         type="button"
                         onclick="toggleWishlist(this)"
                         aria-label="Add to wishlist">
-                        ♡
+                        <i class="bi bi-heart"></i>
                     </button>
 
                 </div>
 
-                <!-- Product Information -->
-                <div class="product-info">
+                <!-- Product Details -->
+                <div class="product-info product-info-new">
 
                     <p class="product-category">
                         {{ product.category.name }}
@@ -100,15 +192,17 @@
                     </h3>
 
                     <p class="product-description">
-                        {{ product.description|truncatewords:12 }}
+                        {{ product.description|truncatewords:15 }}
                     </p>
 
-                    <!-- Price and Add to Cart -->
-                    <div class="product-bottom">
+                    <!-- Price and Cart -->
+                    <div class="product-bottom product-bottom-new">
 
-                        <span class="product-price">
-                            ₹{{ product.price }}
-                        </span>
+                        <div class="product-price-wrapper">
+                            <span class="product-price">
+                                ₹{{ product.price }}
+                            </span>
+                        </div>
 
                         <form
                             method="POST"
@@ -117,15 +211,18 @@
                             {% csrf_token %}
 
                             <button
-                                class="add-to-cart-btn"
+                                class="add-to-cart-btn add-to-cart-btn-new"
                                 type="submit"
                                 {% if product.stock == 0 %}disabled{% endif %}>
+
                                 {% if product.stock > 0 %}
-                                Add to Cart
+                                <i class="bi bi-cart-plus"></i>
                                 {% else %}
-                                Out of Stock
+                                <i class="bi bi-x-circle"></i>
                                 {% endif %}
+
                             </button>
+
                         </form>
 
                     </div>
@@ -136,17 +233,25 @@
 
             {% empty %}
 
-            <!-- No Products Found -->
-            <div class="empty-products">
+            <!-- Empty Results -->
+            <div class="empty-products empty-products-new">
+
+                <div class="empty-products-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
                 <h3>No products found</h3>
 
                 <p>
-                    Try searching with a different product name or category.
+                    We couldn't find any products matching your search.
+                    Try another keyword or explore all products.
                 </p>
 
-                <a href="{% url 'shop' %}">
-                    View all products
+                <a href="{% url 'shop' %}" class="shop-reset-btn">
+                    <i class="bi bi-arrow-left"></i>
+                    View All Products
                 </a>
+
             </div>
 
             {% endfor %}

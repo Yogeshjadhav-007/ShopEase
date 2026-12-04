@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="auth-page register-page">
+    <div class="container">
+
+        <div class="auth-wrapper">
+
+            <!-- Left Side -->
+            <div class="auth-visual register-visual">
+
+                <div class="auth-visual-content">
+
+                    <span class="auth-badge">
+                        <i class="bi bi-bag-heart-fill"></i>
+                        Welcome to ShopEase
+                    </span>
+
+                    <h1>
+                        Your next<br>
+                        favourite find<br>
+                        <span>starts here.</span>
+                    </h1>
+
+                    <p>
+                        Create your account and discover products
+                        you'll love, all in one place.
+                    </p>
+
+                    <div class="auth-visual-features">
+
+                        <div class="auth-feature">
+                            <i class="bi bi-truck"></i>
+                            <span>Easy Shopping</span>
+                        </div>
+
+                        <div class="auth-feature">
+                            <i class="bi bi-shield-check"></i>
+                            <span>Secure Account</span>
+                        </div>
+
+                        <div class="auth-feature">
+                            <i class="bi bi-heart"></i>
+                            <span>Your Favourite Products</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="auth-visual-decoration">
+                    <i class="bi bi-bag"></i>
+                </div>
+
+            </div>
+
+            <!-- Right Side -->
+            <div class="auth-form-section">
+
+                <div class="auth-form-header">
+
+                    <div class="auth-logo-icon">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+
+                    <h2>Create Account</h2>
+
+                    <p>
+                        Join ShopEase and start shopping.
+                    </p>
+
+                </div>
+
+                <form method="POST" class="auth-form">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger auth-alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                    {% endif %}
+
+                    {% if form.errors %}
+                    <div class="auth-error-summary">
+                        <i class="bi bi-exclamation-circle"></i>
+                        Please correct the errors below.
+                    </div>
+                    {% endif %}
+
+                    <!-- Username -->
+                    <div class="auth-field">
+
+                        <label for="id_username">
+                            Username
+                        </label>
+
+                        <div class="auth-input-wrapper">
+                            <i class="bi bi-person"></i>
+                            {{ form.username }}
+                        </div>
+
+                        {% for error in form.username.errors %}
+                        <small class="auth-error">
+                            {{ error }}
+                        </small>
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="auth-field">
+
+                        <label for="id_password1">
+                            Password
+                        </label>
+
+                        <div class="input-group auth-password-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-lock"></i>
+                            </span>
+
+                            {{ form.password1 }}
+
+                            <button
+                                type="button"
+                                class="btn auth-password-toggle toggle-password"
+                                data-target="id_password1"
+                                aria-label="Show password">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        {% for error in form.password1.errors %}
+                        <small class="auth-error">
+                            {{ error }}
+                        </small>
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="auth-field">
+
+                        <label for="id_password2">
+                            Confirm Password
+                        </label>
+
+                        <div class="input-group auth-password-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-shield-lock"></i>
+                            </span>
+
+                            {{ form.password2 }}
+
+                            <button
+                                type="button"
+                                class="btn auth-password-toggle toggle-password"
+                                data-target="id_password2"
+                                aria-label="Show confirm password">
+
+                                <i class="bi bi-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                        {% for error in form.password2.errors %}
+                        <small class="auth-error">
+                            {{ error }}
+                        </small>
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="auth-submit-btn">
+
+                        Create Account
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <div class="auth-bottom-text">
+                    Already have an account?
+                    <a href="{% url 'login' %}">
+                        Login
+                    </a>
+                </div>
+
+                <div class="auth-security-note">
+                    <i class="bi bi-shield-check"></i>
+                    Your account information is protected.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

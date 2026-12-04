@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Successful | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="order-success-section">
+    <div class="container">
+
+        <div class="order-success-card">
+
+            <!-- Success Header -->
+            <div class="order-success-header">
+
+                <div class="order-success-icon">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <span class="order-success-label">
+                    ORDER CONFIRMED
+                </span>
+
+                <h1>Thank you for your order!</h1>
+
+                <p>
+                    Your order has been placed successfully.
+                    We’re getting everything ready for you.
+                </p>
+
+            </div>
+
+            <!-- Order Number -->
+            <div class="order-number-box">
+                <div>
+                    <span class="order-detail-label">Order Number</span>
+                    <h4>#{{ order.id }}</h4>
+                </div>
+
+                <span class="order-confirmed-badge">
+                    <i class="bi bi-check-circle-fill"></i>
+                    Confirmed
+                </span>
+            </div>
+
+            <!-- Order Information -->
+            <div class="order-success-details">
+
+                <h5 class="order-section-title">
+                    Order Information
+                </h5>
+
+                <div class="order-info-row">
+                    <span>Customer</span>
+                    <strong>{{ order.customer_name }}</strong>
+                </div>
+
+                <div class="order-info-row">
+                    <span>Order Date</span>
+                    <strong>{{ order.created_at|date:"d M Y" }}</strong>
+                </div>
+
+                <div class="order-info-row">
+                    <span>Order Status</span>
+                    <span class="order-status-badge">
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Items Ordered -->
+            <div class="order-success-items">
+
+                <h5 class="order-section-title">
+                    Items Ordered
+                </h5>
+
+                {% for item in order.items.all %}
+                <div class="order-success-item">
+
+                    <div class="order-item-info">
+                        <div class="order-item-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div>
+                            <h6>{{ item.product_name }}</h6>
+                            <span>Quantity: {{ item.quantity }}</span>
+                        </div>
+                    </div>
+
+                    <strong>
+                        ₹{{ item.subtotal|floatformat:2 }}
+                    </strong>
+
+                </div>
+                {% empty %}
+                <p class="text-muted mb-0">
+                    No items found for this order.
+                </p>
+                {% endfor %}
+
+            </div>
+
+            <!-- Total -->
+            <div class="order-success-total">
+                <span>Total Amount</span>
+                <strong>
+                    ₹{{ order.total_amount|floatformat:2 }}
+                </strong>
+            </div>
+
+            <!-- Actions -->
+            <div class="order-success-actions">
+
+                <a href="{% url 'shop' %}" class="order-shop-btn">
+                    <i class="bi bi-bag"></i>
+                    Continue Shopping
+                </a>
+
+                <a href="{% url 'track_order' %}" class="order-track-btn">
+                    Track Your Order
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="order-success-footer">
+                <i class="bi bi-heart-fill"></i>
+                Thank you for choosing ShopEase
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

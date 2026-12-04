@@ -1,0 +1,188 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | ShopEase{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="container">
+
+        <div class="auth-layout">
+
+            <!-- Left Side: Welcome Panel -->
+            <div class="auth-welcome-panel">
+
+                <div class="auth-brand-mark">
+                    <i class="bi bi-bag-heart-fill"></i>
+                    <span>ShopEase</span>
+                </div>
+
+                <div class="auth-welcome-content">
+
+                    <span class="auth-eyebrow">
+                        WELCOME BACK
+                    </span>
+
+                    <h1>
+                        Your next
+                        <span>favorite</span>
+                        find is waiting.
+                    </h1>
+
+                    <p>
+                        Sign in to explore our collection, manage your
+                        shopping cart, and enjoy a seamless shopping experience.
+                    </p>
+
+                    <div class="auth-welcome-features">
+
+                        <div class="auth-feature-item">
+                            <span class="auth-feature-icon">
+                                <i class="bi bi-bag-check"></i>
+                            </span>
+                            <div>
+                                <strong>Easy Shopping</strong>
+                                <small>Everything you love in one place</small>
+                            </div>
+                        </div>
+
+                        <div class="auth-feature-item">
+                            <span class="auth-feature-icon">
+                                <i class="bi bi-truck"></i>
+                            </span>
+                            <div>
+                                <strong>Order Tracking</strong>
+                                <small>Keep track of your purchases</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="auth-welcome-footer">
+                    <span>Shop smart. Shop easy.</span>
+                    <i class="bi bi-arrow-up-right"></i>
+                </div>
+
+            </div>
+
+            <!-- Right Side: Login Form -->
+            <div class="auth-form-panel">
+
+                <div class="auth-form-header">
+
+                    <div class="auth-mobile-brand">
+                        <i class="bi bi-bag-heart-fill"></i>
+                        ShopEase
+                    </div>
+
+                    <span class="auth-form-label">
+                        YOUR ACCOUNT
+                    </span>
+
+                    <h2>Sign in</h2>
+
+                    <p>
+                        Welcome back! Please enter your details.
+                    </p>
+
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                    <div class="auth-error-message">
+                        <i class="bi bi-exclamation-circle"></i>
+                        <span>Invalid username or password. Please try again.</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Username -->
+                    <div class="auth-field">
+
+                        <label for="id_username">
+                            Username
+                        </label>
+
+                        <div class="auth-input-wrapper">
+                            <i class="bi bi-person"></i>
+                            {{ form.username }}
+                        </div>
+
+                        {% for error in form.username.errors %}
+                        <small class="auth-field-error">
+                            {{ error }}
+                        </small>
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="auth-field">
+
+                        <label for="id_password">
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrapper auth-password-wrapper">
+                            <i class="bi bi-lock"></i>
+
+                            {{ form.password }}
+
+                            <button
+                                type="button"
+                                class="auth-password-toggle toggle-password"
+                                data-target="id_password"
+                                aria-label="Show password">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+
+                        {% for error in form.password.errors %}
+                        <small class="auth-field-error">
+                            {{ error }}
+                        </small>
+                        {% endfor %}
+
+                    </div>
+
+                    <!-- Forgot Password -->
+                    <div class="auth-options-row">
+                        <a href="#" class="auth-forgot-link">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <!-- Sign In -->
+                    <button type="submit" class="auth-submit-btn">
+                        Sign In
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <!-- Register -->
+                <div class="auth-bottom-link">
+                    <span>Don't have an account?</span>
+                    <a href="{% url 'register' %}">
+                        Create Account
+                    </a>
+                </div>
+
+                <!-- Security Note -->
+                <div class="auth-security-note">
+                    <i class="bi bi-shield-lock"></i>
+                    Your account information stays protected.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

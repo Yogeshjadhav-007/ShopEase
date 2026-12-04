@@ -1,0 +1,297 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us | ShopEase{% endblock %}
+
+{% block content %}
+
+<!-- Contact Hero -->
+<section class="contact-hero">
+    <div class="container text-center">
+        <span class="section-label">
+            <i class="bi bi-chat-dots"></i> GET IN TOUCH
+        </span>
+
+        <h1>
+            We're here to
+            <span>help you.</span>
+        </h1>
+
+        <p>
+            Have a question about shopping, your order or our website?
+            Send us a message and we'll be happy to hear from you.
+        </p>
+    </div>
+</section>
+
+
+<!-- Contact Content -->
+<section class="contact-main-section pb-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Contact Information -->
+            <div class="col-lg-4">
+                <div class="contact-info-panel">
+
+                    <span class="contact-panel-label">
+                        CONTACT SHOPEASE
+                    </span>
+
+                    <h2>Let's talk.</h2>
+
+                    <p class="contact-info-intro">
+                        We're always interested in hearing your
+                        questions, feedback and suggestions.
+                    </p>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div>
+                            <h6>Email Support</h6>
+                            <p>Send us a message using the form.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+
+                        <div>
+                            <h6>Order Questions</h6>
+                            <p>Include your order details in your message.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+
+                        <div>
+                            <h6>Feedback & Suggestions</h6>
+                            <p>Share ideas to improve ShopEase.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-bottom">
+                        <i class="bi bi-shield-check"></i>
+                        Your message will be saved for our team to review.
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="contact-form-card">
+
+                    <div class="contact-form-heading">
+                        <h3>Send us a message</h3>
+
+                        <p>
+                            Fill in the details below and submit your message.
+                        </p>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+                                 role="alert">
+                                {{ message }}
+
+                                <button type="button"
+                                        class="btn-close"
+                                        data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" id="contactForm">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="contactName" class="form-label">
+                                    Your Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control contact-input"
+                                    id="contactName"
+                                    name="name"
+                                    placeholder="Enter your name"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="contactEmail" class="form-label">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    class="form-control contact-input"
+                                    id="contactEmail"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    maxlength="254"
+                                    required
+                                >
+                            </div>
+
+                            <div class="col-12">
+                                <label for="contactSubject" class="form-label">
+                                    Subject
+                                </label>
+
+                                <select
+                                    class="form-select contact-input"
+                                    id="contactSubject"
+                                    name="subject"
+                                    required
+                                >
+                                    <option value="">Choose a subject</option>
+                                    <option value="Order Inquiry">Order Inquiry</option>
+                                    <option value="Product Question">Product Question</option>
+                                    <option value="Payment Issue">Payment Issue</option>
+                                    <option value="Website Feedback">Website Feedback</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12">
+                                <label for="contactMessage" class="form-label">
+                                    Message
+                                </label>
+
+                                <textarea
+                                    class="form-control contact-input contact-textarea"
+                                    id="contactMessage"
+                                    name="message"
+                                    rows="6"
+                                    maxlength="1000"
+                                    placeholder="Tell us how we can help..."
+                                    required
+                                ></textarea>
+
+                                <div class="contact-character-count">
+                                    <span id="messageCount">0</span> / 1000 characters
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-4">
+                                <button type="submit"
+                                        class="btn contact-submit-btn">
+                                    Send Message
+                                    <i class="bi bi-send ms-2"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="contact-faq-section py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">QUICK HELP</span>
+
+            <h2 class="about-section-title">
+                Frequently asked
+                <span>questions.</span>
+            </h2>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="accordion contact-faq" id="contactFAQ">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqOne">
+                                How can I track my order?
+                            </button>
+                        </h2>
+
+                        <div id="faqOne"
+                             class="accordion-collapse collapse show"
+                             data-bs-parent="#contactFAQ">
+                            <div class="accordion-body">
+                                Visit the Track Order page and enter
+                                the required order information.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqTwo">
+                                How can I ask about a product?
+                            </button>
+                        </h2>
+
+                        <div id="faqTwo"
+                             class="accordion-collapse collapse"
+                             data-bs-parent="#contactFAQ">
+                            <div class="accordion-body">
+                                Select Product Question in the contact
+                                form and describe your question.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed"
+                                    type="button"
+                                    data-bs-toggle="collapse"
+                                    data-bs-target="#faqThree">
+                                How do I contact ShopEase?
+                            </button>
+                        </h2>
+
+                        <div id="faqThree"
+                             class="accordion-collapse collapse"
+                             data-bs-parent="#contactFAQ">
+                            <div class="accordion-body">
+                                Complete the contact form above.
+                                Your message will be saved in the
+                                ShopEase database.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About Us | ShopEase{% endblock %}
+
+{% block content %}
+
+<!-- About Hero -->
+<section class="about-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <span class="section-label">
+                    <i class="bi bi-shop"></i> ABOUT SHOPEASE
+                </span>
+
+                <h1 class="about-hero-title">
+                    Shopping made
+                    <span>simple, smart</span>
+                    and enjoyable.
+                </h1>
+
+                <p class="about-hero-text">
+                    Welcome to ShopEase — your online shopping destination
+                    designed to make discovering and choosing products
+                    easier, more convenient and enjoyable.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="{% url 'shop' %}" class="btn about-primary-btn">
+                        Explore Shop <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="{% url 'contact' %}" class="btn about-secondary-btn">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="about-visual">
+                    <div class="about-visual-circle"></div>
+
+                    <div class="about-main-icon">
+                        <i class="bi bi-bag-heart"></i>
+                    </div>
+
+                    <div class="about-floating-card about-floating-card-one">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Easy Shopping
+                    </div>
+
+                    <div class="about-floating-card about-floating-card-two">
+                        <i class="bi bi-heart-fill"></i>
+                        Made for You
+                    </div>
+
+                    <div class="about-floating-card about-floating-card-three">
+                        <i class="bi bi-cart-check-fill"></i>
+                        Simple Checkout
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Our Story -->
+<section class="about-story-section py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="about-story-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85"
+                        alt="Modern shopping store"
+                        class="img-fluid"
+                        loading="lazy"
+                    >
+
+                    <div class="about-image-caption">
+                        <i class="bi bi-stars"></i>
+                        A better way to shop
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <span class="section-label">OUR STORY</span>
+
+                <h2 class="about-section-title">
+                    A shopping experience
+                    <span>built around you.</span>
+                </h2>
+
+                <p class="about-section-text">
+                    We believe online shopping should be straightforward.
+                    Finding products, understanding your options and
+                    completing an order should feel easy.
+                </p>
+
+                <p class="about-section-text">
+                    ShopEase brings products together in one convenient
+                    place with a clean shopping experience, helpful
+                    product information and a simple checkout process.
+                </p>
+
+                <div class="about-story-points">
+                    <div>
+                        <i class="bi bi-check2-circle"></i>
+                        Easy product discovery
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check2-circle"></i>
+                        Convenient shopping experience
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check2-circle"></i>
+                        Simple order tracking
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Why ShopEase -->
+<section class="about-benefits-section py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="section-label">WHY SHOPEASE</span>
+
+            <h2 class="about-section-title">
+                Shopping that feels
+                <span>effortless.</span>
+            </h2>
+
+            <p class="about-section-text mx-auto">
+                Every part of ShopEase is designed to help you shop
+                with greater convenience.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="about-benefit-card">
+                    <div class="about-benefit-icon">
+                        <i class="bi bi-grid"></i>
+                    </div>
+
+                    <h5>Explore Products</h5>
+
+                    <p>
+                        Browse products and discover items that match
+                        your needs.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="about-benefit-card">
+                    <div class="about-benefit-icon">
+                        <i class="bi bi-cart3"></i>
+                    </div>
+
+                    <h5>Easy Shopping</h5>
+
+                    <p>
+                        Add products to your cart and manage quantities
+                        conveniently.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="about-benefit-card">
+                    <div class="about-benefit-icon">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <h5>Track Orders</h5>
+
+                    <p>
+                        Use the order tracking page to check your
+                        order information.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="about-benefit-card">
+                    <div class="about-benefit-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+
+                    <h5>Contact Support</h5>
+
+                    <p>
+                        Have a question? Send us a message through
+                        our contact page.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- About CTA -->
+<section class="about-cta-section">
+    <div class="container">
+        <div class="about-cta-box">
+            <div>
+                <span class="about-cta-label">READY TO EXPLORE?</span>
+
+                <h2>Find something you'll love.</h2>
+
+                <p>
+                    Start exploring the ShopEase collection today.
+                </p>
+            </div>
+
+            <a href="{% url 'shop' %}" class="btn about-cta-btn">
+                Start Shopping
+                <i class="bi bi-arrow-up-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
